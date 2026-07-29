@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kunci Jawaban Aktivitas CT</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Load FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Configure Tailwind for custom colors -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              gaming: ["Orbitron", "sans-serif"],
+            },
+            colors: {
+              darkbg: "#0a0a0f",
+              panelbg: "#13131f",
+              primary: "#00f0ff", // Neon Cyan
+              secondary: "#ffd700", // Neon Gold
+              accent: "#a855f7", // Purple
+              success: "#10b981", // Green
+              warning: "#f59e0b", // Amber
+            },
+            boxShadow: {
+              "neon-cyan":
+                "0 0 10px rgba(0, 240, 255, 0.3), inset 0 0 5px rgba(0, 240, 255, 0.1)",
+              "glow-primary": "0 0 15px rgba(0, 240, 255, 0.5)",
+              "glow-secondary": "0 0 15px rgba(255, 215, 0, 0.5)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #0a0a0f;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+        color: white;
+      }
+
+      .clip-panel {
+        clip-path: polygon(
+          0 0,
+          calc(100% - 15px) 0,
+          100% 15px,
+          100% 100%,
+          15px 100%,
+          0 calc(100% - 15px)
+        );
+      }
+
+      /* Answer Reveal Animation */
+      .answer-content {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-out,
+          margin 0.3s ease-out;
+        opacity: 0;
+        margin-top: 0;
+      }
+
+      .answer-content.show {
+        max-height: 1000px; /* Large enough to fit content */
+        opacity: 1;
+        margin-top: 1rem;
+      }
+
+      .toggle-icon {
+        transition: transform 0.3s ease;
+      }
+
+      .show + .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0f;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #00f0ff;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ffd700;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col items-center p-4 md:p-8 font-sans">
+    <!-- Background Decorative Elements -->
+    <div
+      class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none"
+    >
+      <div
+        class="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"
+      ></div>
+      <div
+        class="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"
+      ></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl text-center mb-10 mt-4 relative">
+      <div
+        class="inline-block px-4 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary font-gaming text-sm tracking-widest mb-4"
+      >
+        <i class="fas fa-key mr-2"></i> SYSTEM_ACCESS_GRANTED
+      </div>
+      <h1
+        class="text-4xl md:text-5xl font-gaming font-bold text-white mb-4 uppercase tracking-wider text-shadow"
+      >
+        DECRYPTING
+        <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"
+          >FILES</span
+        >
+      </h1>
+      <p class="text-gray-400 max-w-2xl mx-auto">
+        Kumpulan kunci jawaban dan analisis rahasia untuk 8 misi Berpikir
+        Komputasional. Klik pada setiap panel untuk mengungkap strategi
+        penyelesaian.
+      </p>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl space-y-6 pb-20">
+      <!-- Aktivitas 2: OSIS -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act2-osis', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-users"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-blue-400 font-gaming tracking-widest"
+                  >AKTIVITAS 2</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-900/50 text-blue-300 border border-blue-500/30"
+                  ><i class="fas fa-puzzle-piece mr-1"></i> DEKOMPOSISI</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Studi Kasus Debat OSIS
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act2-osis" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-blue-900/30 border-l-4 border-blue-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-blue-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">
+                B. Membagi mosi perdebatan menjadi sub-topik terpisah untuk
+                dibahas satu per satu: Aspek Hukum/Keamanan, Aspek Logistik, dan
+                Aspek Finansial.
+              </p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Bayangkan kamu punya sepiring besar nasi campur yang sangat
+                penuh, kamu tidak mungkin memakannya sekaligus dalam satu suapan
+                besar. Kamu pasti memakannya pelan-pelan bagian per bagian (nasi
+                dulu, lalu telur, lalu sayur). Begitu juga dengan masalah rapat
+                OSIS yang kacau ini. Daripada pusing memikirkan semuanya
+                sekaligus, lebih baik kita "pecah" masalah besar itu menjadi
+                potongan-potongan kecil. Topik dibagi-bagi, lalu dibahas satu
+                per satu.
+              </p>
+              <div
+                class="mt-3 p-3 bg-blue-900/20 border border-blue-500/30 rounded text-sm"
+              >
+                <strong class="text-blue-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Dekomposisi?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena pada kasus ini kita
+                  <span class="text-white font-semibold"
+                    >memecah masalah besar dan rumit</span
+                  >
+                  (perdebatan rapat yang tumpang tindih) menjadi
+                  <span class="text-white font-semibold"
+                    >komponen-komponen yang lebih kecil</span
+                  >
+                  (sub-topik: hukum, logistik, finansial) agar masalah tersebut
+                  lebih mudah dikelola dan diselesaikan secara bertahap.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aktivitas 2: E-SPORT -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act2-esport', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-red-500/20 text-red-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-crosshairs"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-red-400 font-gaming tracking-widest"
+                  >AKTIVITAS 2</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-900/50 text-blue-300 border border-blue-500/30"
+                  ><i class="fas fa-puzzle-piece mr-1"></i> DEKOMPOSISI</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Studi Kasus E-Sport (Area Pochinok)
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act2-esport" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-red-900/30 border-l-4 border-red-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-red-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">
+                C. Memecah misi besar tersebut menjadi tugas-tugas khusus:
+                Pemain 1 memantau pergerakan musuh dari luar, Pemain 2 dan 3
+                menyisir bangunan terpisah untuk mengamankan senjata, dan Pemain
+                4 mencari kendaraan untuk persiapan rotasi.
+              </p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Sama seperti kasus OSIS sebelumnya, mengamankan satu kota penuh
+                bahaya (Pochinok) adalah target yang terlalu besar jika
+                dikerjakan tanpa rencana. Jika semua numpuk di satu tempat (Opsi
+                A) berebut senjata, pertahanan mudah jebol. Jika mencar
+                asal-asalan tanpa tugas jelas (Opsi B), musuh mudah mengalahkan
+                kita satu per satu. Strategi paling jitu adalah membagi tugas
+                dan menyebar dengan peran spesifik.
+              </p>
+              <div
+                class="mt-3 p-3 bg-red-900/20 border border-red-500/30 rounded text-sm"
+              >
+                <strong class="text-red-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Dekomposisi?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena kita mengubah satu
+                  <span class="text-white font-semibold">Misi Besar</span>
+                  (menguasai kota) dengan cara membaginya menjadi
+                  <span class="text-white font-semibold"
+                    >tugas-tugas individual yang spesifik</span
+                  >
+                  (mata-mata, penyerang, penyedia transportasi). Pemecahan beban
+                  kerja ini membuat eksekusi tim lebih terarah dan persentase
+                  menang lebih tinggi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 3 -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act3', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-green-500/20 text-green-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fab fa-tiktok"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-green-400 font-gaming tracking-widest"
+                  >AKTIVITAS 3</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-900/50 text-green-300 border border-green-500/30"
+                  ><i class="fas fa-chart-line mr-1"></i> PENGENALAN POLA</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Prediksi Jumlah Followers
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act3" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-green-900/30 border-l-4 border-green-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-green-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">B. 265 followers baru.</p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm mb-3">
+                Kita tidak butuh rumus matematika rumit, cukup perhatikan
+                "irama" pertambahannya layaknya detak jantung. Mari kita lihat
+                rentetan angkanya: 40 ➔ 65 ➔ 90 ➔ 115.
+              </p>
+              <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1 mb-3">
+                <li>
+                  Dari Minggu 1 (40) ke Minggu 2 (65), nambahnya berapa? Nambah
+                  <strong>25</strong>.
+                </li>
+                <li>
+                  Dari Minggu 2 (65) ke Minggu 3 (90), nambahnya berapa? Nambah
+                  <strong>25</strong> lagi.
+                </li>
+                <li>
+                  Dari Minggu 3 (90) ke Minggu 4 (115), ternyata nambah
+                  <strong>25</strong> juga!
+                </li>
+              </ul>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Nah, kita sudah menemukan "polanya", yaitu selalu bertambah 25
+                setiap minggu. Karena kita sudah tahu ritme pastinya, kita
+                tinggal meneruskan saja langkah tersebut hingga ke minggu-10
+                (tambah langkah 25 terus menerus).
+              </p>
+              <div
+                class="mt-3 p-3 bg-green-900/20 border border-green-500/30 rounded text-sm"
+              >
+                <strong class="text-green-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa Pengenalan
+                  Pola (Pattern Recognition)?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena kita menganalisis data kejadian di masa lalu
+                  (pertumbuhan mingguan) untuk menemukan
+                  <span class="text-white font-semibold"
+                    >keteraturan, tren, atau kesamaan (selalu +25)</span
+                  >. Dengan mengenali keteraturan tersebut, kita dapat secara
+                  akurat memprediksi apa yang akan terjadi di masa depan (angka
+                  pada minggu ke-10).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 4 -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act4', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span
+                  class="text-xs text-purple-400 font-gaming tracking-widest"
+                  >AKTIVITAS 4</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-900/50 text-purple-300 border border-purple-500/30"
+                  ><i class="fas fa-filter mr-1"></i> ABSTRAKSI</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Pengumuman Class Meeting
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act4" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-purple-900/30 border-l-4 border-purple-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-purple-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">
+                C. Fokus mencantumkan nomor 3 (batas akhir pendaftaran, link,
+                dan kontak), sedangkan nomor 2, 4, dan 5 diabaikan karena tidak
+                memengaruhi proses pendaftaran siswa.
+              </p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Tujuan utama Story IG itu dibuat adalah
+                <strong>agar orang segera mendaftar</strong>, bukan menceritakan
+                dongeng. Story IG hanya tayang beberapa detik, jadi penonton
+                tidak akan sempat membaca teks yang panjang. Oleh karena itu,
+                kita harus membuang informasi yang tidak penting (seperti
+                sejarah FIFA atau merek sepatu) dan hanya menyisakan inti
+                utamanya saja (Kapan tutup daftarnya? Di mana linknya? Siapa
+                yang bisa dihubungi?).
+              </p>
+              <div
+                class="mt-3 p-3 bg-purple-900/20 border border-purple-500/30 rounded text-sm"
+              >
+                <strong class="text-purple-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Abstraksi?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena prinsip utama dari abstraksi adalah
+                  <span class="text-white font-semibold"
+                    >kemampuan menyaring informasi</span
+                  >. Kita memusatkan perhatian pada detail krusial yang
+                  menyelesaikan masalah (info pendaftaran), dan
+                  <span class="text-white font-semibold"
+                    >mengabaikan/membuang detail-detail tambahan (noise)</span
+                  >
+                  yang tidak relevan dengan tujuan akhir.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 5: KUCING -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act5-cat', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-orange-500/20 text-orange-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-cat"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span
+                  class="text-xs text-orange-400 font-gaming tracking-widest"
+                  >AKTIVITAS 5</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-900/50 text-orange-300 border border-orange-500/30"
+                  ><i class="fas fa-list-ol mr-1"></i> ALGORITMA</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Penyeberangan Si Kucing
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act5-cat" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-orange-900/30 border-l-4 border-orange-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-orange-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <ol class="list-decimal pl-5 text-white font-medium space-y-1">
+                <li>Lompat ke depan</li>
+                <li>Lompat ke kanan</li>
+                <li>Lompat ke kiri</li>
+                <li>Lompat ke kiri</li>
+                <li>Lompat ke depan</li>
+              </ol>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Untuk membantu si kucing menyeberang dengan selamat, kita harus
+                membuat instruksi perintah langkah demi langkah secara berurutan
+                sesuai pijakan batu yang ada. Kucing tidak bisa asal melompat
+                melangkahi batu yang terlalu jauh, sehingga kita harus
+                memandunya blok demi blok.
+              </p>
+              <div
+                class="mt-3 p-3 bg-orange-900/20 border border-orange-500/30 rounded text-sm"
+              >
+                <strong class="text-orange-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Algoritma?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena solusi dari masalah ini berupa
+                  <span class="text-white font-semibold"
+                    >serangkaian instruksi yang terurut, terstruktur, dan
+                    logis</span
+                  >
+                  (langkah step-by-step). Aturan utamanya jelas: jika satu saja
+                  urutan ini terbalik atau tertukar (misalnya perintah "kiri"
+                  dieksekusi lebih dulu), maka program gagal dan kucing akan
+                  jatuh ke air. Inilah esensi penulisan algoritma atau kode
+                  program.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 5: RESEP -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act5-resep', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-yellow-500/20 text-yellow-500 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-hamburger"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span
+                  class="text-xs text-yellow-500 font-gaming tracking-widest"
+                  >AKTIVITAS 5</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-900/50 text-orange-300 border border-orange-500/30"
+                  ><i class="fas fa-list-ol mr-1"></i> ALGORITMA</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Resep Rahasia Koki Master
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act5-resep" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-yellow-900/30 border-l-4 border-yellow-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-yellow-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <ol class="list-decimal pl-5 text-white font-medium space-y-1">
+                <li>Siapkan dua lembar roti tawar.</li>
+                <li>Bukalah penutup toples selai.</li>
+                <li>Ambil sendok kecil untuk mengoleskan selai.</li>
+                <li>Oleskan selai di salah satu sisi roti.</li>
+                <li>Tambahkan sayur, daging, atau sosis.</li>
+                <li>Simpan roti kedua di atas roti yang sudah diberi selai.</li>
+                <li>Belah roti lapis menjadi beberapa bagian.</li>
+                <li>Sajikan roti lapis.</li>
+              </ol>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Membuat <em>sandwich</em> (roti lapis) sangat mirip dengan
+                membuat program komputer (coding). Kita harus menuliskan
+                instruksi yang masuk akal dan urut. Kita tidak mungkin
+                "mengoleskan selai" (langkah 4) jika "tutup toples belum dibuka"
+                (langkah 2) atau jika "rotinya belum disiapkan" (langkah 1).
+              </p>
+              <div
+                class="mt-3 p-3 bg-yellow-900/20 border border-yellow-500/30 rounded text-sm"
+              >
+                <strong class="text-yellow-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Algoritma?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena resep masakan pada dasarnya adalah
+                  <span class="text-white font-semibold"
+                    >kumpulan instruksi prosedural yang memiliki langkah awal
+                    (input) dan tujuan akhir (output)</span
+                  >. Menyusun resep melatih cara berpikir untuk menempatkan aksi
+                  secara kronologis/berurutan agar menghasilkan sistem yang
+                  bekerja tanpa eror (roti berhasil disajikan).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 6 -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act6', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-car-side"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-cyan-400 font-gaming tracking-widest"
+                  >AKTIVITAS 6</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-900/50 text-purple-300 border border-purple-500/30"
+                  ><i class="fas fa-filter mr-1"></i> ABSTRAKSI</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-900/50 text-blue-300 border border-blue-500/30"
+                  ><i class="fas fa-puzzle-piece mr-1"></i> DEKOMPOSISI</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Menelusuri Jejak Transportasi
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act6" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-cyan-900/30 border-l-4 border-cyan-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-cyan-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <ol class="list-decimal pl-5 text-white font-medium space-y-1">
+                <li>
+                  <strong>Budi:</strong> Menggunakan sepeda, karena tinggal di
+                  desa dan jalannya lewat sawah.
+                </li>
+                <li>
+                  <strong>Siti:</strong> Menggunakan mobil, karena tinggal di
+                  kota, lewat jalan raya ramai, dan diantar ayah.
+                </li>
+                <li>
+                  <strong>Andi:</strong> Berjalan kaki, karena rumah dekat,
+                  lewat gang kecil, dan senang bareng teman.
+                </li>
+              </ol>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Untuk memecahkan tantangan ini dari paragraf teks yang lumayan
+                panjang, cara berpikir kita secara otomatis menggunakan gabungan
+                dua kemampuan fondasi CT sekaligus.
+              </p>
+              <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div
+                  class="p-3 bg-purple-900/20 border border-purple-500/30 rounded text-sm"
+                >
+                  <strong class="text-purple-300"
+                    ><i class="fas fa-filter mr-1"></i> Kenapa
+                    Abstraksi?</strong
+                  >
+                  <p class="text-gray-300 mt-1">
+                    Karena kita membaca teks dan
+                    <span class="text-white font-semibold"
+                      >menyortir keluar (mengabaikan) kalimat narasi
+                      pemanis</span
+                    >
+                    seperti "pagi hari yang cerah" atau "kota yang dikelilingi
+                    pegunungan" dan hanya menyimpan fakta intinya saja.
+                  </p>
+                </div>
+                <div
+                  class="p-3 bg-blue-900/20 border border-blue-500/30 rounded text-sm"
+                >
+                  <strong class="text-blue-300"
+                    ><i class="fas fa-puzzle-piece mr-1"></i> Kenapa
+                    Dekomposisi?</strong
+                  >
+                  <p class="text-gray-300 mt-1">
+                    Karena alih-alih meringkas teks secara keseluruhan, kita
+                    <span class="text-white font-semibold"
+                      >memisahkan/memecah teks tersebut ke dalam 3 kotak
+                      berbeda</span
+                    >
+                    berdasarkan tokohnya (Budi, Siti, Andi) agar mudah
+                    dianalisis secara terpisah.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 7 -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act7', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-parking"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-pink-400 font-gaming tracking-widest"
+                  >AKTIVITAS 7</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-900/50 text-orange-300 border border-orange-500/30"
+                  ><i class="fas fa-list-ol mr-1"></i> ALGORITMA</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Strategi Keluar Parkir
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act7" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-pink-900/30 border-l-4 border-pink-500 p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-pink-300"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">F. Mobil I</p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm">
+                Fokus pada deretan depan (P, O, N, M). Mobil yang mau keluar
+                pasti terhalang mobil ini.
+                <br /><br />
+                - Coba Mobil H: Ia terhalang Mobil O dan N, tapi N bisa didorong
+                maju (ke kanan) sedikit, atau O mundur (kiri), tidak harus
+                memindahkan dua-duanya.
+                <br /><br />
+                - Nah, coba <strong>Mobil I</strong>. Dia terkurung tepat di
+                belakang <strong>Mobil N</strong>. Jadi syarat pertama:
+                <strong>Mobil N HARUS dipindah/didorong</strong>.
+                <br />
+                Tapi masalahnya, N terjepit! Mau didorong ke kiri ada Mobil O,
+                mau didorong ke kanan ada Mobil M. Maka, agar N bisa didorong,
+                kita harus memindahkan dulu mobil penutupnya (antara Mobil O
+                digeser ke kiri, ATAU Mobil M digeser ke kanan).
+                <br /><br />
+                Kesimpulannya: Untuk mengeluarkan Mobil I, kita butuh reaksi
+                berantai: Geser O (mobil 1), baru bisa geser N (mobil 2),
+                barulah I bisa keluar!
+              </p>
+              <div
+                class="mt-3 p-3 bg-pink-900/20 border border-pink-500/30 rounded text-sm"
+              >
+                <strong class="text-pink-300"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Algoritma?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Karena pergeseran balok/mobil ini adalah simulasi eksekusi
+                  urutan perintah. Kita tidak bisa langsung memindahkan mobil I.
+                  Ada
+                  <span class="text-white font-semibold"
+                    >prasyarat langkah yang harus dijalankan berurutan (urutan
+                    kondisional)</span
+                  >: "JIKA mobil O digeser, MAKA mobil N bisa digeser. JIKA
+                  mobil N digeser, BARU mobil I bisa keluar". Ini adalah
+                  fundamental pembentukan struktur logika algoritma pemrograman.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 8 -->
+      <div
+        class="bg-panelbg border border-gray-800 rounded-lg overflow-hidden shadow-lg transition-all hover:border-gray-600"
+      >
+        <button
+          class="w-full p-5 flex justify-between items-center bg-black/40 hover:bg-black/60 transition text-left focus:outline-none"
+          onclick="toggleAnswer('act8', this)"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded bg-secondary/20 text-secondary flex items-center justify-center text-xl font-bold"
+            >
+              <i class="fas fa-route"></i>
+            </div>
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-1">
+                <span class="text-xs text-secondary font-gaming tracking-widest"
+                  >AKTIVITAS 8</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-900/50 text-orange-300 border border-orange-500/30"
+                  ><i class="fas fa-list-ol mr-1"></i> ALGORITMA</span
+                >
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-white">
+                Rute Pengantaran Roti
+              </h2>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down text-gray-500 toggle-icon text-xl"></i>
+        </button>
+
+        <div id="act8" class="answer-content bg-gray-900/50 px-6 pb-6">
+          <div class="pt-2 border-t border-gray-800">
+            <div
+              class="bg-yellow-900/30 border-l-4 border-secondary p-4 rounded mb-4 mt-2"
+            >
+              <p
+                class="font-bold text-white mb-2 text-sm uppercase tracking-wide text-secondary"
+              >
+                <i class="fas fa-check-circle mr-2"></i>Jawaban Benar:
+              </p>
+              <p class="text-lg text-white">C. 13-47-18-55-24-9-33-2-4</p>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-primary font-gaming text-sm mb-2">
+                <i class="fas fa-lightbulb mr-2"></i>Penjelasan Logika:
+              </h4>
+              <p class="text-gray-300 leading-relaxed text-sm mb-3">
+                Tugas kita adalah menguji rute persimpangan. Aturan utamanya:
+                Semua rumah (angka) harus terlewat tepat 1 kali, dan harus ada
+                jalan (garis) antar rumah tersebut. Mari kita uji eliminasinya:
+              </p>
+              <ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+                <li>
+                  <strong>Kenapa A salah?</strong> Jalurnya adalah 4-2-55... eh
+                  tunggu, rumah no 4 dilewati di awal dan di akhir, padahal
+                  syaratnya cuma boleh sekali. Dan lihat, rumah nomor 33 malah
+                  tidak diantar rotinya sama sekali (terlewat).
+                </li>
+                <li>
+                  <strong>Kenapa B salah?</strong> Rumah no 4 dan 9 disebut dua
+                  kali (bolak-balik), dan rumah no 24 tidak dikunjungi. Kasihan
+                  yang pesen!
+                </li>
+                <li>
+                  <strong>Kenapa D salah?</strong> Lihat rutenya:
+                  13-9-24-<strong>47</strong>... stop! Dari rumah 24 tidak ada
+                  jalan yang langsung nyambung ke rumah 47. Mobilnya tidak bisa
+                  terbang!
+                </li>
+                <li>
+                  <strong>Kenapa C benar?</strong> (13 ➔ 47 ➔ 18 ➔ 55 ➔ 24 ➔ 9 ➔
+                  33 ➔ 2 ➔ 4). Silakan telusuri petanya. Semua garisnya nyambung
+                  berurutan, tidak ada yang melompat, tidak ada jalan yang
+                  dilewati dua kali, dan semua rumah kebagian roti!
+                </li>
+              </ul>
+              <div
+                class="mt-3 p-3 bg-secondary/10 border border-secondary/30 rounded text-sm"
+              >
+                <strong class="text-secondary"
+                  ><i class="fas fa-question-circle mr-1"></i> Kenapa
+                  Algoritma?</strong
+                >
+                <p class="text-gray-300 mt-1">
+                  Masalah mencari jalur pada titik-titik (dalam ilmu komputer
+                  disebut graf/node) adalah materi asli
+                  <span class="text-white font-semibold"
+                    >Algoritma Penelusuran (Pathfinding Algorithm)</span
+                  >, persis seperti cara Google Maps bekerja. Kita diharuskan
+                  menguji langkah demi langkah untuk menemukan satu set
+                  instruksi rute yang valid dan sesuai dengan batasan aturan
+                  (rules) yang ditetapkan mesin.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Interaction Script -->
+    <script>
+      function toggleAnswer(id, buttonElement) {
+        const content = document.getElementById(id);
+        const isCurrentlyOpen = content.classList.contains("show");
+
+        // Optional: Close all other open panels (accordion style)
+        // If you want them to be able to open multiple at once, delete this block
+        document.querySelectorAll(".answer-content").forEach((panel) => {
+          panel.classList.remove("show");
+        });
+        document.querySelectorAll(".toggle-icon").forEach((icon) => {
+          // reset icon rotation based on parent
+        });
+
+        // Toggle current panel
+        if (!isCurrentlyOpen) {
+          content.classList.add("show");
+          // Active styling for the button
+          buttonElement.classList.add("border-primary");
+        } else {
+          content.classList.remove("show");
+          buttonElement.classList.remove("border-primary");
+        }
+      }
+    </script>
+  </body>
+</html>

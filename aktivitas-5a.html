@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lembar Aktivitas 5: Penyeberangan Si Kucing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              tealHeader: "#388E9C",
+              tealRowBg: "#F9FAEE",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .paper-shadow {
+        box-shadow:
+          0 10px 25px -5px rgba(15, 23, 42, 0.08),
+          0 8px 10px -6px rgba(15, 23, 42, 0.03);
+      }
+
+      .dark .paper-shadow {
+        box-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.5),
+          0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Typography scaling classes */
+      .text-scale-sm {
+        font-size: 0.875rem;
+      }
+      .text-scale-base {
+        font-size: 1rem;
+      }
+      .text-scale-lg {
+        font-size: 1.125rem;
+      }
+
+      /* Print optimization to mirror printable paper document exactly */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+        }
+        .document-paper {
+          box-shadow: none !important;
+          border: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          background: #ffffff !important;
+          color: #000000 !important;
+        }
+        .section-block {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-full flex flex-col justify-between selection:bg-slate-800 selection:text-white"
+  >
+    <header
+      class="bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 no-print transition-colors"
+    >
+      <div
+        class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+      >
+        <!-- Document Title Info -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 flex items-center justify-center font-bold shadow-md"
+          >
+            <i class="fa-solid fa-cat text-sm"></i>
+          </div>
+          <div>
+            <span
+              class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+              >Petunjuk Bacaan PDF</span
+            >
+            <h1
+              class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight"
+            >
+              Lembar Aktivitas 5: Penyeberangan Si Kucing
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Text Scale Controls -->
+          <div
+            class="flex items-center bg-slate-100 dark:bg-slate-700 rounded-xl p-1 border border-slate-200 dark:border-slate-600 text-xs"
+          >
+            <button
+              onclick="setFontScale('sm')"
+              id="btnFontSm"
+              title="Ukuran Teks Kecil"
+              class="px-2 py-1 rounded-lg font-bold hover:bg-white dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-all"
+            >
+              A-
+            </button>
+            <button
+              onclick="setFontScale('base')"
+              id="btnFontBase"
+              title="Ukuran Teks Normal"
+              class="px-2 py-1 rounded-lg font-bold bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all"
+            >
+              A
+            </button>
+            <button
+              onclick="setFontScale('lg')"
+              id="btnFontLg"
+              title="Ukuran Teks Besar"
+              class="px-2 py-1 rounded-lg font-bold hover:bg-white dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-all"
+            >
+              A+
+            </button>
+          </div>
+
+          <!-- Theme Toggle Button -->
+          <button
+            onclick="toggleDarkMode()"
+            title="Ubah Mode Tampilan"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all border border-slate-200 dark:border-slate-600"
+          >
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
+
+          <!-- Audio Read Aloud Button -->
+          <button
+            id="btnReadAloud"
+            onclick="toggleSpeech()"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all border border-slate-200 dark:border-slate-600"
+          >
+            <i
+              class="fa-solid fa-volume-high text-slate-800 dark:text-slate-200"
+              id="speechIcon"
+            ></i>
+            <span id="speechText" class="hidden sm:inline">Bacakan</span>
+          </button>
+
+          <!-- Print / Save PDF Button -->
+          <button
+            onclick="window.print()"
+            class="px-4 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-bold transition-all shadow-md flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>Cetak / PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main
+      id="documentContainer"
+      class="max-w-3xl w-full mx-auto px-4 py-6 sm:py-10 flex-grow text-scale-base transition-all"
+    >
+      <!-- Document Sheet Card -->
+      <article
+        class="document-paper bg-white dark:bg-slate-800 rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 border border-slate-200 dark:border-slate-700 paper-shadow transition-colors"
+      >
+        <!-- Document Title & Header Info -->
+        <div
+          class="border-b-2 border-slate-900 dark:border-slate-100 pb-6 mb-8"
+        >
+          <!-- Title matching PDF -->
+          <div class="mb-6">
+            <h1
+              class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white uppercase tracking-tight"
+            >
+              AKTIVITAS 5: PENYEBERANGAN SI KUCING
+            </h1>
+          </div>
+
+          <!-- Student Identity Lines matching PDF -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base font-semibold"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="text-slate-900 dark:text-slate-100 font-bold whitespace-nowrap"
+                >Nama :</span
+              >
+              <div
+                class="flex-grow border-b border-dashed border-slate-400 dark:border-slate-500 h-6"
+              ></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span
+                class="text-slate-900 dark:text-slate-100 font-bold whitespace-nowrap"
+                >Kelas :</span
+              >
+              <div
+                class="flex-grow border-b border-dashed border-slate-400 dark:border-slate-500 h-6"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Illustration Section using uploaded kucing.jpg -->
+        <div
+          class="mb-8 section-block overflow-hidden rounded-2xl border border-slate-300 dark:border-slate-600 bg-emerald-50 dark:bg-slate-700/50"
+        >
+          <img
+            src="kucing.png"
+            alt="Penyeberangan Si Kucing"
+            class="w-full h-auto block rounded-2xl object-cover"
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://placehold.co/600x380/E8F3D6/2E6B27?text=Penyeberangan+Si+Kucing';
+            "
+          />
+        </div>
+
+        <!-- Context Story Section matching PDF -->
+        <div class="mb-8 section-block">
+          <h2
+            class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3"
+          >
+            Konteks Cerita: Penyeberangan Si Kucing
+          </h2>
+          <div
+            class="space-y-3 text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-relaxed bg-slate-50 dark:bg-slate-700/40 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60"
+          >
+            <p>
+              Di sebuah hutan yang rindang, seekor kucing ingin menyeberangi
+              sungai. Kucing harus melompat dari batu ke batu lain dengan
+              hati-hati agar tidak jatuh ke sungai.
+            </p>
+            <p>
+              Kucing memerlukan bantuanmu untuk memilih langkah yang tepat
+              supaya bisa sampai ke seberang dengan selamat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Evaluation Task Section matching PDF -->
+        <div class="mb-8 section-block">
+          <h2
+            class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3"
+          >
+            Tugas Evaluasi:
+          </h2>
+          <p
+            class="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-relaxed mb-4"
+          >
+            Bantu kucing menyeberangi sungai dengan memilih langkah yang tepat.
+            Gunakan pilihan jawaban, lalu tuliskan urutan langkahmu pada kolom
+            jawaban di bawah ini.
+          </p>
+
+          <!-- Pilihan Jawaban Bullet List matching PDF -->
+          <div
+            class="bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl mb-6"
+          >
+            <span
+              class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base block mb-2"
+              >Pilihan Jawaban:</span
+            >
+            <ul
+              class="list-disc list-inside space-y-1.5 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-semibold pl-2"
+            >
+              <li>Lompat ke depan</li>
+              <li>Lompat ke kiri</li>
+              <li>Lompat ke kanan</li>
+              <li>Putar arah</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Table Output Section matching PDF table structure -->
+        <div
+          class="mb-8 section-block overflow-hidden rounded-xl border border-tealHeader/40 dark:border-slate-600"
+        >
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="bg-[#388E9C] text-white font-extrabold text-sm sm:text-base"
+              >
+                <th
+                  class="py-3 px-4 sm:px-6 w-20 text-center border-r border-white/20"
+                >
+                  No.
+                </th>
+                <th class="py-3 px-6 text-center">Jawaban</th>
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-amber-200/60 dark:divide-slate-700 text-slate-800 dark:text-slate-200 text-sm sm:text-base"
+            >
+              <tr class="bg-[#FAFCE8] dark:bg-slate-800/80">
+                <td
+                  class="py-3.5 px-4 sm:px-6 font-bold text-center border-r border-amber-200/60 dark:border-slate-700"
+                >
+                  1.
+                </td>
+                <td class="py-3.5 px-6"></td>
+              </tr>
+              <tr class="bg-[#F6F9DF] dark:bg-slate-800/50">
+                <td
+                  class="py-3.5 px-4 sm:px-6 font-bold text-center border-r border-amber-200/60 dark:border-slate-700"
+                >
+                  2.
+                </td>
+                <td class="py-3.5 px-6"></td>
+              </tr>
+              <tr class="bg-[#FAFCE8] dark:bg-slate-800/80">
+                <td
+                  class="py-3.5 px-4 sm:px-6 font-bold text-center border-r border-amber-200/60 dark:border-slate-700"
+                >
+                  3.
+                </td>
+                <td class="py-3.5 px-6"></td>
+              </tr>
+              <tr class="bg-[#F6F9DF] dark:bg-slate-800/50">
+                <td
+                  class="py-3.5 px-4 sm:px-6 font-bold text-center border-r border-amber-200/60 dark:border-slate-700"
+                >
+                  4.
+                </td>
+                <td class="py-3.5 px-6"></td>
+              </tr>
+              <tr class="bg-[#FAFCE8] dark:bg-slate-800/80">
+                <td
+                  class="py-3.5 px-4 sm:px-6 font-bold text-center border-r border-amber-200/60 dark:border-slate-700"
+                >
+                  5.
+                </td>
+                <td class="py-3.5 px-6"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Footer Page Numbering matching PDF -->
+        <div
+          class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 font-medium"
+        >
+          <span>Lembar Petunjuk Aktivitas 5</span>
+          <span
+            class="font-extrabold text-slate-800 dark:text-slate-200 text-sm"
+            >1</span
+          >
+        </div>
+      </article>
+    </main>
+
+    <footer
+      class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-4 no-print transition-colors"
+    >
+      <div
+        class="max-w-3xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400"
+      >
+        <span
+          >&copy; Tampilan Bacaan PDF: Lembar Aktivitas 5 Penyeberangan Si
+          Kucing</span
+        >
+      </div>
+    </footer>
+
+    <script>
+      let synth = window.speechSynthesis;
+      let isSpeaking = false;
+
+      // Change Font Scale
+      function setFontScale(scale) {
+        const container = document.getElementById("documentContainer");
+        container.classList.remove(
+          "text-scale-sm",
+          "text-scale-base",
+          "text-scale-lg",
+        );
+
+        document.getElementById("btnFontSm").className =
+          "px-2 py-1 rounded-lg font-bold hover:bg-white dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-all";
+        document.getElementById("btnFontBase").className =
+          "px-2 py-1 rounded-lg font-bold hover:bg-white dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-all";
+        document.getElementById("btnFontLg").className =
+          "px-2 py-1 rounded-lg font-bold hover:bg-white dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-all";
+
+        if (scale === "sm") {
+          container.classList.add("text-scale-sm");
+          document.getElementById("btnFontSm").className =
+            "px-2 py-1 rounded-lg font-bold bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all";
+        } else if (scale === "lg") {
+          container.classList.add("text-scale-lg");
+          document.getElementById("btnFontLg").className =
+            "px-2 py-1 rounded-lg font-bold bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all";
+        } else {
+          container.classList.add("text-scale-base");
+          document.getElementById("btnFontBase").className =
+            "px-2 py-1 rounded-lg font-bold bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all";
+        }
+      }
+
+      // Toggle Dark Mode
+      function toggleDarkMode() {
+        const html = document.documentElement;
+        const icon = document.getElementById("themeIcon");
+        if (html.classList.contains("dark")) {
+          html.classList.remove("dark");
+          icon.className = "fa-solid fa-moon";
+        } else {
+          html.classList.add("dark");
+          icon.className = "fa-solid fa-sun text-amber-400";
+        }
+      }
+
+      // Text-to-Speech Read Aloud Feature
+      function toggleSpeech() {
+        if (!synth) {
+          return;
+        }
+
+        if (isSpeaking) {
+          synth.cancel();
+          isSpeaking = false;
+          updateSpeechUI(false);
+        } else {
+          const textToRead = `AKTIVITAS 5: PENYEBERANGAN SI KUCING.
+                Konteks Cerita: Penyeberangan Si Kucing.
+                Di sebuah hutan yang rindang, seekor kucing ingin menyeberangi sungai. Kucing harus melompat dari batu ke batu lain dengan hati-hati agar tidak jatuh ke sungai.
+                Kucing memerlukan bantuanmu untuk memilih langkah yang tepat supaya bisa sampai ke seberang dengan selamat.
+                Tugas Evaluasi:
+                Bantu kucing menyeberangi sungai dengan memilih langkah yang tepat. Gunakan pilihan jawaban, lalu tuliskan urutan langkahmu pada kolom jawaban di bawah ini.
+                Pilihan Jawaban:
+                1. Lompat ke depan.
+                2. Lompat ke kiri.
+                3. Lompat ke kanan.
+                4. Putar arah.`;
+
+          const utterance = new SpeechSynthesisUtterance(textToRead);
+          utterance.lang = "id-ID";
+          utterance.rate = 0.95;
+
+          utterance.onend = () => {
+            isSpeaking = false;
+            updateSpeechUI(false);
+          };
+
+          synth.speak(utterance);
+          isSpeaking = true;
+          updateSpeechUI(true);
+        }
+      }
+
+      function updateSpeechUI(active) {
+        const icon = document.getElementById("speechIcon");
+        const text = document.getElementById("speechText");
+        if (active) {
+          icon.className =
+            "fa-solid fa-volume-xmark text-rose-500 animate-pulse";
+          text.textContent = "Hentikan";
+        } else {
+          icon.className =
+            "fa-solid fa-volume-high text-slate-800 dark:text-slate-200";
+          text.textContent = "Bacakan";
+        }
+      }
+    </script>
+  </body>
+</html>
